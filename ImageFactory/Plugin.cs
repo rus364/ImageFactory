@@ -1,4 +1,4 @@
-﻿using ImageFactory.Installers;
+using ImageFactory.Installers;
 using IPA;
 using IPA.Config.Stores;
 using IPA.Loader;
@@ -17,7 +17,7 @@ namespace ImageFactory
         {
             Config config = conf.Generated<Config>();
             config.Version = metadata.HVersion;
-            zenjector.UseHttpService();
+            
             zenjector.UseLogger(logger);
             zenjector.Install(Location.App, Container =>
             {

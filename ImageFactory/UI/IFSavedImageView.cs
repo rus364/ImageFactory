@@ -1,4 +1,4 @@
-﻿using BeatSaberMarkupLanguage.Animations;
+using BeatSaberMarkupLanguage.Animations;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.Components;
 using BeatSaberMarkupLanguage.ViewControllers;
@@ -162,7 +162,7 @@ namespace ImageFactory.UI
                 _ = LoadImages();
         }
 
-        public override void OnDestroy()
+        protected override void OnDestroy()
         {
             _imageManager.ImageUpdated -= ImageManager_ImageUpdated;
             base.OnDestroy();

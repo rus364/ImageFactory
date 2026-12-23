@@ -1,4 +1,4 @@
-﻿using ImageFactory.Presenters;
+using ImageFactory.Presenters;
 using Zenject;
 
 namespace ImageFactory.Installers
@@ -17,7 +17,7 @@ namespace ImageFactory.Installers
             if (!_config.Enabled)
                 return;
 
-            Container.BindInterfacesTo<ResultsPresenter>().AsSingle();
+            Container.BindInterfacesTo<ResultsPresenter>().AsCached();
         }
     }
 }

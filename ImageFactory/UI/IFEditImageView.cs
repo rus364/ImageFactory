@@ -1,4 +1,4 @@
-﻿using BeatSaberMarkupLanguage;
+using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.FloatingScreen;
 using BeatSaberMarkupLanguage.ViewControllers;
@@ -176,13 +176,13 @@ namespace ImageFactory.UI
             _imageEditorManager.Name = field.text;
         }
 
-        public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
         {
             base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
             _editorFieldView.onValueChanged.AddListener(NameFieldUpdated);
         }
 
-        public override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
+        protected override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
         {
             _presentationHost.Reset();
             _imageManager.ReanimateAll();

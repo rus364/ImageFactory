@@ -1,4 +1,4 @@
-﻿using ImageFactory.Interfaces;
+using ImageFactory.Interfaces;
 using IPA.Loader;
 using SiraUtil;
 using SiraUtil.Web;
@@ -15,12 +15,12 @@ namespace ImageFactory.Managers
     internal class DynamicCacheMediaLoader : ISpriteAsyncLoader
     {
         private readonly Assembly _assembly;
-        private readonly IHttpService _httpService;
+        private static readonly System.Net.Http.HttpClient Client = new System.Net.Http.HttpClient();
         private readonly Dictionary<string, Sprite> _cache = new Dictionary<string, Sprite>();
 
-        public DynamicCacheMediaLoader(IHttpService httpService, UBinder<Plugin, PluginMetadata> metadataBinder)
+        public DynamicCacheMediaLoader(UBinder<Plugin, PluginMetadata> metadataBinder)
         {
-            _httpService = httpService;
+            
             _assembly = metadataBinder.Value.Assembly;
         }
 
@@ -33,12 +33,12 @@ namespace ImageFactory.Managers
 
             if (path.StartsWith("http"))
             {
-                var response = await _httpService.GetAsync(path, cancellationToken: cancellationToken);
+                using var response = await Client.GetAsync(path, cancellationToken);
 
-                if (!response.Successful)
+                if (!response.IsSuccessStatusCode)
                     return null!;
 
-                sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(await response.ReadAsByteArrayAsync());
+                sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(await response.Content.ReadAsByteArrayAsync());
             }
             else
             {
@@ -49,7 +49,7 @@ namespace ImageFactory.Managers
                 sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(ms.ToArray());
             }
 
-            if (_cache.ContainsKey(path))
+            if (!_cache.ContainsKey(path))
                 _cache.Add(path, sprite);
 
 

@@ -1,4 +1,4 @@
-﻿using ImageFactory.Managers;
+using ImageFactory.Managers;
 using ImageFactory.UI;
 using Zenject;
 
@@ -11,7 +11,7 @@ namespace ImageFactory.Installers
             // We never actually request the MenuButtonManager anywhere, but it's still created because its interfaces
             // are binded to the Zenject kernal interfaces (IInitializable, IDisposable, etc), so every object that is
             // binded to them will be created anyway, since internally Zenject requests for EVERY kernel interface.
-            Container.BindInterfacesTo<MenuButtonManager>().AsSingle();
+            Container.BindInterfacesTo<MenuButtonManager>().AsCached();
 
             Container.Bind<ImageEditorManager>().AsSingle();
             Container.Bind<IFInfoView>().FromNewComponentAsViewController().AsSingle();

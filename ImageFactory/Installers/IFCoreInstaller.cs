@@ -1,4 +1,4 @@
-﻿using ImageFactory.Components;
+using ImageFactory.Components;
 using ImageFactory.Managers;
 using UnityEngine;
 using Zenject;
@@ -16,14 +16,14 @@ namespace ImageFactory.Installers
             // Binding all interfaces also allows us to use the Zenject kernal management interfaces like IInitializable,
             //   IDisposable, and ITickable.
 
-            Container.BindInterfacesAndSelfTo<ImageManager>().AsSingle();
-            Container.BindInterfacesTo<CachedIFSpriteLoader>().AsSingle();
-            Container.BindInterfacesTo<SimpleAnimationStateUpdater>().AsSingle();
-            Container.BindInterfacesAndSelfTo<ResourceLoader>().AsSingle();
-            Container.BindInterfacesAndSelfTo<MetadataStore>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ImageManager>().AsCached();
+            Container.BindInterfacesTo<CachedIFSpriteLoader>().AsCached();
+            Container.BindInterfacesTo<SimpleAnimationStateUpdater>().AsCached();
+            Container.BindInterfacesAndSelfTo<ResourceLoader>().AsCached();
+            Container.BindInterfacesAndSelfTo<MetadataStore>().AsCached();
             Container.Bind<DynamicCacheMediaLoader>().AsSingle();
             Container.Bind<PresentationStore>().AsSingle();
-            Container.BindMemoryPool<IFSprite, IFSprite.Pool>().WithInitialSize(5).FromComponentInNewPrefab(ImageTemplate());
+            var local = Container.CreateSubContainer(); local.BindMemoryPool<IFSprite, IFSprite.Pool>().WithInitialSize(5).FromComponentInNewPrefab(ImageTemplate()); Container.Bind<IFSprite.Pool>().FromMethod(_ => local.Resolve<IFSprite.Pool>()).AsCached();
         }
 
         private IFSprite ImageTemplate()

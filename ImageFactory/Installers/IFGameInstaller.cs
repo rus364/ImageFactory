@@ -1,4 +1,4 @@
-﻿using ImageFactory.Presenters;
+using ImageFactory.Presenters;
 using Zenject;
 
 namespace ImageFactory.Installers
@@ -21,11 +21,11 @@ namespace ImageFactory.Installers
             if (!_config.IgnoreTextAndHUDs && _sceneSetupData.playerSpecificSettings.noTextsAndHuds)
                 return;
             if (!Container.HasBinding<MultiplayerLevelSceneSetupData>())
-                Container.BindInterfacesTo<PausePresenter>().AsSingle();
-            Container.BindInterfacesTo<FullComboPresenter>().AsSingle();
-            Container.BindInterfacesTo<LastNotePresenter>().AsSingle();
-            Container.BindInterfacesTo<PercentPresenter>().AsSingle();
-            Container.BindInterfacesTo<ComboPresenter>().AsSingle();
+                Container.BindInterfacesTo<PausePresenter>().AsCached();
+            Container.BindInterfacesTo<FullComboPresenter>().AsCached();
+            Container.BindInterfacesTo<LastNotePresenter>().AsCached();
+            Container.BindInterfacesTo<PercentPresenter>().AsCached();
+            Container.BindInterfacesTo<ComboPresenter>().AsCached();
         }
     }
 }
