@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/ImageFactory/tree/compat/bs-1.47.0) of this fork. The plugin loaded in the PC menu. Image placement in VR still needs testing.
+
 # Image Factory
 Place and customize images throughout your game.
 
