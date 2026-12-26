@@ -89,7 +89,7 @@ namespace ImageFactory.UI
                 return;
 
             _activeValue = value;
-            _presentationList.Data.Clear();
+            _presentationList.Data = new List<object>();
             _presentationList.TableView.ReloadData();
 
             foreach (Transform pres in _presentationList.TableView.contentTransform)
@@ -141,20 +141,16 @@ namespace ImageFactory.UI
                 _presentationOptions = _store.Values().Cast<object>().ToList();
             }
 
-            var constructors = _activeValue.Constructors.Select(c => new InternalHost(c));
-            foreach (var constructor in constructors) { 
-                _presentationList.Data.Add(constructor);
-            }
+            // BSML can expose a fixed-size list. Build all rows before assigning it.
+            var rows = _activeValue.Constructors.Select(c => new InternalHost(c)).Cast<object>().ToList();
             if (_activeValue.HasDuration)
             {
                 var durHost = new InternalHost();
-                
-                // workaround for 1.40.3 complaining about _presentationList.Data being a fixed size
-                _presentationList.Data = new List<object>(_presentationList.Data.Cast<object>()) { durHost };
-                
+                rows.Add(durHost);
                 if (_activeValue != null && _activeValue.HasDuration && LastData != null && LastData.Duration != 0)
                     durHost.Duration = LastData.Duration;
             }
+            _presentationList.Data = rows;
             _presentationList.TableView.ReloadData();
             _lastID = _activeValue!.ID;
 
