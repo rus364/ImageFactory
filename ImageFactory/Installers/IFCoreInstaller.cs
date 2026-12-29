@@ -29,6 +29,7 @@ namespace ImageFactory.Installers
         private IFSprite ImageTemplate()
         {
             GameObject root = new GameObject("IF Image");
+            UnityEngine.Object.DontDestroyOnLoad(root);
             IFSprite ifc = root.AddComponent<IFSprite>();
             SpriteRenderer renderer = root.AddComponent<SpriteRenderer>();
 
